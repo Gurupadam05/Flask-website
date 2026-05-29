@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Build something great.</h1>
+  <p>A simple Flask starter with login, signup, and user accounts ready to go.</p>
+  {% if current_user.is_authenticated %}
+    <a href="{{ url_for('views.dashboard') }}" class="btn-hero">Go to dashboard</a>
+  {% else %}
+    <a href="{{ url_for('auth.signup') }}" class="btn-hero">Get started</a>
+  {% endif %}
+</div>
+{% endblock %}

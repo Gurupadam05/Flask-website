@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Create an account</h2>
+    <p class="subtitle">Get started for free</p>
+    <form method="POST">
+      <div class="form-group">
+        <label class="form-label">First name</label>
+        <input type="text" name="first_name" class="form-control" placeholder="Arjun" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Min. 6 characters" required>
+      </div>
+      <button type="submit" class="btn-dark-solid mt-1">Create account</button>
+    </form>
+    <div class="auth-footer">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <div class="dashboard-header">
+    <h1>Good to see you, {{ current_user.first_name }}!</h1>
+    <p>Here's your account overview.</p>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="stat-card">
+        <div class="stat-label">Account status</div>
+        <div class="stat-value" style="color:#1D9E75">Active</div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="stat-card">
+        <div class="stat-label">Plan</div>
+        <div class="stat-value">Free</div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="stat-card">
+        <div class="stat-label">Role</div>
+        <div class="stat-value">Member</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <h3 class="mb-4" style="font-size:15px;font-weight:500">Profile</h3>
+    <div class="d-flex align-items-center" style="gap:16px">
+      <div class="avatar-circle">
+        {{ current_user.first_name[0] | upper }}
+      </div>
+      <div>
+        <div style="font-size:16px;font-weight:500">{{ current_user.first_name }}</div>
+        <div style="font-size:13px;color:#888780">{{ current_user.email }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
